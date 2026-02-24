@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vertex Hideout</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    font-family:'Share Tech Mono', monospace;
+    overflow-x:hidden;
+    color:#c77dff;
+    background:black;
+}
+
+/* Canvas Background */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+/* Content Layer */
+.wrapper{
+    position:relative;
+    z-index:2;
+    padding:100px 20px 200px;
+    max-width:1000px;
+    margin:auto;
+    text-align:center;
+}
+
+/* Title */
+h1{
+    font-size:55px;
+    text-shadow:0 0 20px #c77dff;
+}
+
+h2{
+    margin-top:80px;
+    font-size:40px;
+}
+
+/* Buttons */
+.btn{
+    display:inline-block;
+    margin:12px;
+    padding:14px 35px;
+    border:2px solid #c77dff;
+    color:#c77dff;
+    text-decoration:none;
+    background:rgba(0,0,0,0.6);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#c77dff;
+    color:black;
+    box-shadow:0 0 20px #c77dff;
+}
+
+/* Staff Grid */
+.staff-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-top:30px;
+}
+
+.staff-btn{
+    display:block;
+    padding:12px;
+    border:2px solid #c77dff;
+    color:#c77dff;
+    text-decoration:none;
+    background:rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+
+.staff-btn:hover{
+    background:#c77dff;
+    color:black;
+    box-shadow:0 0 20px #c77dff;
+}
+
+/* Showcase Box */
+.showcase{
+    margin-top:100px;
+    padding:30px;
+    border:2px solid #c77dff;
+    background:rgba(0,0,0,0.5);
+    box-shadow:0 0 20px #c77dff;
+    max-width:800px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.8;
+}
+
+/* Shake Animation */
+@keyframes shake{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(5px,-5px);}
+    50%{transform:translate(-5px,5px);}
+    75%{transform:translate(5px,5px);}
+    100%{transform:translate(0,0);}
+}
+
+.shake{
+    animation:shake 0.2s;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="wrapper">
+
+<h1>Welcome To Vertex Hideout</h1>
+
+<a class="btn clickSound" href="https://www.roblox.com/share/g/154950060" target="_blank">Vertex Group</a>
+<a class="btn clickSound" href="https://discord.gg/E5tBpQMyPv" target="_blank">Vertex Discord</a>
+<a class="btn clickSound" href="https://www.roblox.com/users/5221444132/profile" target="_blank">Founder Roblox</a>
+
+<h2>👑 Vertex Staff Team 👑</h2>
+
+<div class="staff-grid">
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/5609183602/profile" target="_blank">Notwildplayx - GCxGhost</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/5273548263/profile" target="_blank">Nerf</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/5005257458/profile" target="_blank">Deleted - Founder</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/8761383796/profile" target="_blank">Boat - Co Owner</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/629474375/profile" target="_blank">Water</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/4335092072/profile" target="_blank">KozoStudio - Owner</a>
+<a class="staff-btn clickSound" href="#">seavian - Dev/Designer</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/1692674566/profile">Mushi</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/4221946016/profile">Ka1</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/1457700359/profile">Voidnxva</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/1971636332/profile">Aim</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/10312340121/profile">rix_devking</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/1841655713/profile">Lord editor - Co Owner</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/4107156778/profile">Moon fall</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/10461727856/profile">Vertex Alt</a>
+<a class="staff-btn clickSound" href="https://www.roblox.com/users/5221444132/profile">Vertex - Supreme Leader</a>
+</div>
+
+<h2>🎮 Game Showcase 🎮</h2>
+
+<div class="showcase">
+Welcome to Vertex — a fake robux game that you can get donated MILLIONS and DONATE MILLIONS.<br><br>
+
+We provide active staff, owners, updates, admin features, events, ways to make robux, and a very active Discord ticket system.
+</div>
+
+</div>
+
+<script>
+
+/* Matrix Rain */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const chars = "01";
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+
+let drops = [];
+
+for(let i=0;i<columns;i++){
+    drops[i] = Math.random()*canvas.height;
+}
+
+function drawMatrix(){
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#c77dff";
+    ctx.font = fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const text = chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+        if(drops[i]*fontSize > canvas.height && Math.random()>0.975){
+            drops[i]=0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(drawMatrix,33);
+
+/* Click Sound + Screen Shake */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playClickSound(){
+    const oscillator = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(400, audioCtx.currentTime);
+
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+    oscillator.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + 0.1);
+}
+
+function shakeScreen(){
+    document.body.classList.add("shake");
+    setTimeout(()=>document.body.classList.remove("shake"),200);
+}
+
+document.querySelectorAll(".clickSound").forEach(el=>{
+    el.addEventListener("click",()=>{
+        playClickSound();
+        shakeScreen();
+    });
+});
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
